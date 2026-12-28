@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA AI Keyboard — AI keyboard for Android</title>
+<meta name="description" content="NOVA AI Keyboard is a private, fast Android keyboard with AI writing tools, Tanglish and Tamil translation, 8 themes, voice typing and an iOS emoji picker. Bring your own Gemini or OpenAI key.">
+<meta name="theme-color" content="#06060f">
+<meta property="og:title" content="NOVA AI Keyboard">
+<meta property="og:description" content="Type smarter. Write in any language. Look incredible. AI keyboard for Android with Tanglish and Tamil translation.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="bg-aurora" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="blob b4"></span>
+  <div class="grid-overlay"></div>
+  <div class="noise"></div>
+</div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <img src="assets/icon-192.png" alt="NOVA AI Keyboard icon" width="36" height="36">
+    <span>NOVA <em>AI Keyboard</em></span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#ai">AI tools</a>
+    <a href="#themes">Themes</a>
+    <a href="#tutorial">API key guide</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="ghost-btn" href="https://github.com/Stephan6615/nova-ai-keyboard" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+    <a class="cta-btn small" href="#download">Download</a>
+  </div>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow reveal"><span class="dot"></span> v1.0.0 · Android 8.0+ · Free · Bring your own AI key</div>
+      <h1 class="reveal">Type. Think.<br>Translate.<br><span class="grad-text">NOVA does the rest.</span></h1>
+      <p class="lead reveal">A private, lightning-fast Android keyboard with 14 AI writing tools, Tanglish and Tamil translation, 8 hand-crafted themes, hold-to-speak voice typing and the iOS 26.4 emoji picker. No account. No ads. No tracking.</p>
+      <div class="hero-buttons reveal">
+        <a class="cta-btn big" href="#download">
+          <span class="btn-icon">⬇</span> Download APK
+          <span class="btn-meta">v1.0.0 · 42.5 MB</span>
+        </a>
+        <a class="ghost-btn big" href="#tutorial">▶ Gemini API key tutorial</a>
+      </div>
+      <div class="trust-row reveal">
+        <span>🔒 Encrypted API key</span>
+        <span>⚡ Offline typing</span>
+        <span>🚫 Zero ads</span>
+        <span>🧠 Gemini · OpenAI · Compatible</span>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="phone-glow"></div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="chat-head">
+            <img src="assets/icon-192.png" alt="" width="28" height="28">
+            <div><strong>NOVA AI</strong><small>Private on-device keyboard</small></div>
+            <span class="live-pill">● live</span>
+          </div>
+          <div class="typing-area">
+            <p class="typed-label">You typed</p>
+            <p class="typed-input" id="heroInput">naan inniku college pogala</p>
+            <div class="ai-result" id="heroResult">
+              <span class="ai-tag">✦ Tanglish → English</span>
+              <p id="heroOutput">I didn't go to college today.</p>
+              <div class="ai-actions"><span>Insert</span><span class="reject">Reject</span></div>
+            </div>
+          </div>
+          <div class="hero-kb" id="heroKeyboard"></div>
+        </div>
+      </div>
+      <div class="float-chip fc1">✦ 14 AI tools</div>
+      <div class="float-chip fc2">😭 iOS 26.4 emoji</div>
+      <div class="float-chip fc3">⌨ 8 themes</div>
+      <div class="float-chip fc4">🎙 Aurora voice</div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats reveal" aria-label="NOVA in numbers">
+    <div class="stat"><b data-count="14">0</b><span>AI writing tools</span></div>
+    <div class="stat"><b data-count="8">0</b><span>Keyboard themes</span></div>
+    <div class="stat"><b data-count="4">0</b><span>Translation directions</span></div>
+    <div class="stat"><b data-count="3963">0</b><span>Emoji supported</span></div>
+    <div class="stat"><b data-count="0">0</b><span>Ads, accounts, trackers</span></div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>AI Grammar</span><span>✦</span><span>Spelling fix</span><span>✦</span><span>Rewrite</span><span>✦</span><span>Paraphrase</span><span>✦</span><span>Summarize</span><span>✦</span><span>Expand</span><span>✦</span><span>Shorten</span><span>✦</span><span>AI Reply</span><span>✦</span><span>8 Tones</span><span>✦</span><span>Tanglish → English</span><span>✦</span><span>Tamil → English</span><span>✦</span><span>English → Tamil</span><span>✦</span><span>Mixed → English</span><span>✦</span><span>Voice typing</span><span>✦</span><span>Emoji picker</span><span>✦</span><span>Clipboard</span><span>✦</span><span>Liquid Glass</span><span>✦</span><span>Typewriter</span><span>✦</span><span>Frosted Glass</span><span>✦</span>
+      <span>AI Grammar</span><span>✦</span><span>Spelling fix</span><span>✦</span><span>Rewrite</span><span>✦</span><span>Paraphrase</span><span>✦</span><span>Summarize</span><span>✦</span><span>Expand</span><span>✦</span><span>Shorten</span><span>✦</span><span>AI Reply</span><span>✦</span><span>8 Tones</span><span>✦</span><span>Tanglish → English</span><span>✦</span><span>Tamil → English</span><span>✦</span><span>English → Tamil</span><span>✦</span><span>Mixed → English</span><span>✦</span><span>Voice typing</span><span>✦</span><span>Emoji picker</span><span>✦</span><span>Clipboard</span><span>✦</span><span>Liquid Glass</span><span>✦</span><span>Typewriter</span><span>✦</span><span>Frosted Glass</span><span>✦</span>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="section-head reveal">
+      <span class="kicker">Everything inside</span>
+      <h2>Every feature, <span class="grad-text">in full detail</span></h2>
+      <p>NOVA is not just another keyboard. It is a complete writing studio that lives on your phone and respects your privacy.</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card wide reveal">
+        <div class="fc-icon">⌨️</div>
+        <h3>A keyboard built for speed</h3>
+        <p>Clean dark QWERTY layout with a number row, Shift, Caps Lock, hold-to-delete backspace, cursor keys and selection-aware editing. Numbers and symbols layouts are one tap away.</p>
+        <ul>
+          <li>Smart word suggestions from a built-in offline word list — no internet needed</li>
+          <li>Search / Go action key in search fields, return arrow everywhere else</li>
+          <li>Precision cursor arrows to fix typos without lifting your thumb</li>
+          <li>English (United States) space bar, emoji key and globe keyboard switcher</li>
+        </ul>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="fc-icon">✦</div>
+        <h3>14 AI writing tools</h3>
+        <p>Fix grammar, correct spelling, rewrite, paraphrase, summarize, expand, shorten and generate smart replies. Every result appears as a preview — you choose <b>Insert</b> or <b>Reject</b>.</p>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="fc-icon">🌐</div>
+        <h3>Tanglish &amp; Tamil translation</h3>
+        <p>Four directions: Tanglish → English, Tamil → English, English → Tamil and mixed → English. Type "naan inniku college pogala" and get "I didn't go to college today."</p>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="fc-icon">🎭</div>
+        <h3>8 message tones</h3>
+        <p>Change the feeling of any message with one tap. Pick the tone you need and NOVA rewrites the text while keeping your meaning.</p>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="fc-icon">😭</div>
+        <h3>iOS 26.4 emoji picker</h3>
+        <p>Choose the iconic iOS emoji style or your phone's system emoji. 9 categories, instant search, recents, frequent emoji, favorites and skin tones. Covers the newest Unicode 18.0 set.</p>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="fc-icon">🎙️</div>
+        <h3>Hold-to-speak voice typing</h3>
+        <p>Hold the mic to talk. A spinning aurora disc, expanding wave rings and a live sound line show that NOVA is listening. Uses Android speech recognition in English (India), English (US) and Tamil (India).</p>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="fc-icon">🎨</div>
+        <h3>8 themes you can feel</h3>
+        <p>NOVA Dark, Pure Black, Midnight Purple, Ocean Blue, Minimal Grey, Typewriter, Frosted Glass and Liquid Glass. Typewriter plays a real mechanical key click on every tap. Liquid Glass has four moving fluid colour sets: Aurora, Ocean, Sunset and Candy.</p>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="fc-icon">🎛️</div>
+        <h3>Make it yours</h3>
+        <p>Custom accent colour, key height (Compact, Standard, Tall), key corner radius, key opacity, haptic feedback strength and key sound toggle — with a live preview while you tune.</p>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="fc-icon">📋</div>
+        <h3>Clipboard panel</h3>
+        <p>NOVA reads the clipboard only when you open the Clipboard panel, and shows your copied text there. Tap to paste. Clipboard text is never uploaded.</p>
+      </article>
+
+      <article class="feature-card wide reveal">
+        <div class="fc-icon">🛡️</div>
+        <h3>Privacy is the default, not a setting</h3>
+        <div class="pillars">
+          <div><b>No account.</b> Install and type. Nothing to sign up for.</div>
+          <div><b>No ads, no analytics, no tracking SDKs.</b> Ever.</div>
+          <div><b>No NOVA server.</b> The developer never receives your data.</div>
+          <div><b>Nothing sent automatically.</b> AI tools run only when you tap one.</div>
+          <div><b>Password fields are protected.</b> AI tools, voice typing and suggestions turn off.</div>
+          <div><b>Android Keystore encryption.</b> Your API key is stored encrypted on your device.</div>
+          <div><b>Your controls.</b> Delete AI history and the saved key any time in Privacy.</div>
+          <div><b>HTTPS only.</b> AI text goes only to the provider you picked, and its policy applies.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- AI SHOWCASE -->
+  <section class="section" id="ai">
+    <div class="section-head reveal">
+      <span class="kicker">AI that stays in your control</span>
+      <h2>Your key. Your model. <span class="grad-text">Your rules.</span></h2>
+      <p>NOVA works with Google Gemini (free tier available), OpenAI, or any OpenAI-compatible provider. You bring your own API key — it is stored encrypted with Android Keystore and checked with a one-tap connection test.</p>
+    </div>
+
+    <div class="ai-layout">
+      <div class="ai-card reveal">
+        <h3>All AI tools</h3>
+        <div class="chip-cloud">
+          <span>Grammar</span><span>Spelling</span><span>Rewrite</span><span>Paraphrase</span>
+          <span>Summarize</span><span>Expand</span><span>Shorten</span><span>AI Reply</span>
+          <span>8 Tones</span><span>Tanglish → English</span><span>Tamil → English</span>
+          <span>English → Tamil</span><span>Mixed → English</span><span>Connection test</span>
+        </div>
+        <p class="muted">Default Gemini model: <code>gemini-3.5-flash-lite</code>. NOVA detects key type automatically (<code>AIza…</code>, <code>AQ.…</code> or <code>sk-…</code>) and warns you if the key does not match the selected provider.</p>
+      </div>
+
+      <div class="ai-card reveal">
+        <h3>Preview first. Insert later.</h3>
+        <div class="demo-panel">
+          <div class="demo-row"><span class="tag bad">Before</span><p>me and my friend is going to college tomorrow</p></div>
+          <div class="demo-row"><span class="tag good">Grammar fixed</span><p>My friend and I are going to college tomorrow.</p></div>
+          <div class="demo-actions"><span class="btn-insert">Insert</span><span class="btn-reject">Reject</span></div>
+        </div>
+        <div class="demo-panel">
+          <div class="demo-row"><span class="tag bad">Tanglish</span><p>enna panra inniku?</p></div>
+          <div class="demo-row"><span class="tag good">English</span><p>What are you doing today?</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THEMES -->
+  <section class="section" id="themes">
+    <div class="section-head reveal">
+      <span class="kicker">Interactive demo</span>
+      <h2>Try the themes <span class="grad-text">right here.</span></h2>
+      <p>Tap the theme chips to change the keyboard. Tap the keys — it really types. Switch to Liquid Glass and pick a fluid colour set.</p>
+    </div>
+
+    <div class="theme-layout reveal">
+      <div class="theme-controls">
+        <h3>Pick a theme</h3>
+        <div class="theme-chips" id="themeChips">
+          <button type="button" data-theme="dark" class="active">🌑 NOVA Dark</button>
+          <button type="button" data-theme="pure">⬛ Pure Black</button>
+          <button type="button" data-theme="purple">🟣 Midnight Purple</button>
+          <button type="button" data-theme="ocean">🔵 Ocean Blue</button>
+          <button type="button" data-theme="minimal">⚪ Minimal Grey</button>
+          <button type="button" data-theme="typewriter">📜 Typewriter</button>
+          <button type="button" data-theme="frosted">🧊 Frosted Glass</button>
+          <button type="button" data-theme="liquid">💧 Liquid Glass</button>
+        </div>
+        <div class="fluid-picker" id="fluidPicker" hidden>
+          <h4>Fluid colour set</h4>
+          <div class="fluid-chips">
+            <button type="button" data-fluid="aurora" class="active">Aurora</button>
+            <button type="button" data-fluid="ocean">Ocean</button>
+            <button type="button" data-fluid="sunset">Sunset</button>
+            <button type="button" data-fluid="candy">Candy</button>
+          </div>
+        </div>
+        <div class="theme-note" id="themeNote">NOVA Dark: the signature deep black keyboard with violet glow.</div>
+      </div>
+
+      <div class="demo-device">
+        <div class="demo-screen" id="demoScreen" data-kb-theme="dark">
+          <div class="demo-toolbar">
+            <button type="button" class="tool ai" data-ai="Grammar">✦ Grammar</button>
+            <button type="button" class="tool" data-ai="Rewrite">Rewrite</button>
+            <button type="button" class="tool" data-ai="Translate">Translate</button>
+            <button type="button" class="tool mic" id="demoMic" aria-label="Hold to speak">🎙</button>
+          </div>
+          <div class="demo-input-wrap">
+            <div id="demoKeyboard"></div>
+          </div>
+          <div class="kb-strip">
+            <span>🌐</span><span>⌄</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="section-head reveal">
+      <span class="kicker">Up and running in 2 minutes</span>
+      <h2>How NOVA works</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal"><span class="step-num">01</span><h3>Download &amp; install</h3><p>Download the signed APK from this page and open it on your Android phone. Allow "Install unknown apps" if Android asks.</p></div>
+      <div class="step-card reveal"><span class="step-num">02</span><h3>Enable the keyboard</h3><p>Open NOVA AI Keyboard, tap <b>Enable keyboard</b>, choose NOVA, then tap <b>Switch keyboard</b> in any text field.</p></div>
+      <div class="step-card reveal"><span class="step-num">03</span><h3>Add your API key</h3><p>Open <b>AI Settings</b>, choose Google Gemini, paste your key and tap <b>Test connection</b>. Watch the tutorial below.</p></div>
+      <div class="step-card reveal"><span class="step-num">04</span><h3>Type smarter</h3><p>Use the toolbar for Grammar, Rewrite, Translate, Reply, Tone, Voice and Emoji. Insert the result with one tap.</p></div>
+    </div>
+  </section>
+
+  <!-- TUTORIAL -->
+  <section class="section" id="tutorial">
+    <div class="section-head reveal">
+      <span class="kicker">Tutorial video</span>
+      <h2>How to get a <span class="grad-text">free Gemini API key</span></h2>
+      <p>Watch the 1-minute video, or follow the steps below it. Google AI Studio gives a free tier with daily limits. No credit card needed for the free tier.</p>
+    </div>
+
+    <div class="tutorial-layout">
+      <div class="video-card reveal">
+        <video id="tutorialVideo" controls preload="metadata" poster="assets/tutorial-poster.jpg" playsinline>
+          <source src="video/nova-gemini-api-key-tutorial.mp4" type="video/mp4">
+          Your browser does not support HTML video. <a href="video/nova-gemini-api-key-tutorial.mp4">Download the tutorial video</a>.
+        </video>
+        <div class="video-meta">
+          <span>▶ 1 min tutorial</span>
+          <a href="video/nova-gemini-api-key-tutorial.mp4" download>⬇ Download video</a>
+        </div>
+      </div>
+
+      <ol class="tutorial-steps reveal">
+        <li>
+          <h3>Open Google AI Studio</h3>
+          <p>Go to <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> in any browser.</p>
+        </li>
+        <li>
+          <h3>Sign in with Google</h3>
+          <p>Use your normal Google account and accept the terms if asked.</p>
+        </li>
+        <li>
+          <h3>Tap "Create API key"</h3>
+          <p>Pick an existing Google Cloud project or let AI Studio create one for you.</p>
+        </li>
+        <li>
+          <h3>Copy the key</h3>
+          <p>A Gemini key starts with <code>AIza</code> or <code>AQ.</code>. Keep it private — anyone with the key can use your quota.</p>
+        </li>
+        <li>
+          <h3>Paste it into NOVA</h3>
+          <p>Open <b>NOVA AI Keyboard → AI Settings → Google Gemini</b>, paste the key and tap <b>Test connection</b>.</p>
+        </li>
+        <li>
+          <h3>Start writing</h3>
+          <p>Open any text field, tap a NOVA AI tool and choose <b>Insert</b> on the result.</p>
+        </li>
+      </ol>
+    </div>
+    <div class="note-banner reveal">
+      <b>Using OpenAI instead?</b> Create a key at <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a>. OpenAI is paid and billed by OpenAI. Any OpenAI-compatible provider also works — set its base URL and model in NOVA.
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="section-head reveal">
+      <span class="kicker">Questions</span>
+      <h2>Frequently asked</h2>
+    </div>
+    <div class="faq reveal">
+      <details open>
+        <summary>Is NOVA free?</summary>
+        <p>Yes. The app is free, with no ads and no subscription. AI tools use your own provider key. Google Gemini has a free tier with daily limits; OpenAI is paid by OpenAI.</p>
+      </details>
+      <details>
+        <summary>Does NOVA send what I type?</summary>
+        <p>Never automatically. Typed text stays on your phone. AI tools send text only when you tap one, only to the provider you configured. Password fields block AI tools, voice typing and suggestions.</p>
+      </details>
+      <details>
+        <summary>Does it work offline?</summary>
+        <p>Typing, word suggestions, emoji, clipboard, themes and voice's UI work offline. AI tools and translation need internet.</p>
+      </details>
+      <details>
+        <summary>Which Android versions are supported?</summary>
+        <p>Android 8.0 (Oreo) and newer.</p>
+      </details>
+      <details>
+        <summary>Can I get the iOS emoji in WhatsApp or Instagram?</summary>
+        <p>The iOS 26.4 emoji appear inside NOVA's emoji picker and NOVA's test field. Other apps draw their own emoji fonts, so the inserted emoji uses the phone's emoji style there.</p>
+      </details>
+      <details>
+        <summary>How many tones and translation directions are there?</summary>
+        <p>8 tones, and 4 translation directions: Tanglish → English, Tamil → English, English → Tamil, Mixed → English.</p>
+      </details>
+      <details>
+        <summary>Where is my API key stored?</summary>
+        <p>Encrypted on your phone with Android Keystore. It is never sent to the NOVA developer. You can delete it any time in the Privacy screen.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="section download-section" id="download">
+    <div class="download-card reveal">
+      <img src="assets/icon-192.png" alt="NOVA AI Keyboard" width="88" height="88" class="dl-icon">
+      <h2>Get <span class="grad-text">NOVA AI Keyboard</span></h2>
+      <p>Signed release APK · Version 1.0.0 · Android 8.0+ · 42.5 MB</p>
+      <div class="hero-buttons center">
+        <a class="cta-btn big" href="https://github.com/Stephan6615/nova-ai-keyboard/releases/download/v1.0.0/NOVA-AI-Keyboard-1.0.0.apk" download>
+          <span class="btn-icon">⬇</span> Download APK
+          <span class="btn-meta">v1.0.0</span>
+        </a>
+        <a class="ghost-btn big" href="https://github.com/Stephan6615/nova-ai-keyboard/releases" target="_blank" rel="noopener">All releases on GitHub</a>
+      </div>
+      <p class="dl-alt">Google Play release is under review. <a href="https://github.com/Stephan6615/nova-ai-keyboard" target="_blank" rel="noopener">View source on GitHub</a>.</p>
+      <div class="checksum">
+        <span>SHA-256 of the APK</span>
+        <code>3c07739db6d14a1cf3fc443377d871cf4c58919afada52694c4aa87f59ebfe2a</code>
+      </div>
+      <div class="dl-notes">
+        <span>✔ No account needed</span><span>✔ No ads or trackers</span><span>✔ Keystore-encrypted key</span><span>✔ Free</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/icon-192.png" alt="" width="32" height="32">
+      <div><strong>NOVA AI Keyboard</strong><small>Type smarter. Write in any language.</small></div>
+    </div>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#themes">Themes</a>
+      <a href="#tutorial">API key guide</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="https://github.com/Stephan6615/nova-ai-keyboard" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="footer-note">© 2026 NOVA AI Keyboard · Made with ♥ for Android · Your text stays yours.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

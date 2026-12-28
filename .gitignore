@@ -1,0 +1,27 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/*/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
+keystore.properties
+/signing/
+local.properties
+
+# Apple emoji artwork is NOT redistributable. Add your own licensed font to build it.
+emoji/src/main/assets/fonts/ios_emoji.ttf
+emoji/src/main/assets/fonts/*.ttf
+emoji/src/main/assets/fonts/*.otf
+
+# Local helper files
+/store/*-src.jpg
+/store/phone-current.png
+/.freebuff/

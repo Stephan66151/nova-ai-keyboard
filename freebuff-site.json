@@ -1,0 +1,12 @@
+{
+  "entrypoint": "worker.js",
+  "compatibilityDate": "2026-12-28",
+  "modules": [
+    {
+      "name": "worker.js",
+      "type": "esm",
+      "path": "website/public/worker.js"
+    }
+  ],
+  "assetsDirectory": "website/public"
+}
