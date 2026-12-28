@@ -13,7 +13,7 @@
 [![Privacy](https://img.shields.io/badge/privacy-no%20ads%20%C2%B7%20no%20tracking-22d3ee)](docs/privacy-policy.html)
 [![License](https://img.shields.io/badge/license-MIT-facc15)](LICENSE)
 
-[Website](https://nova-ai-keyboard-m3kmv9-preview.freebuff.site) · [Download APK](https://github.com/Stephan6615/nova-ai-keyboard/releases/latest) · [Gemini API key guide](#ai-setup) · [Privacy policy](docs/privacy-policy.html)
+[Website](https://nova-ai-keyboard-m3kmv9-preview.freebuff.site) · [Download APK](https://github.com/Stephan66151/nova-ai-keyboard/releases/latest) · [Gemini API key guide](#ai-setup) · [Privacy policy](docs/privacy-policy.html)
 
 </div>
 
@@ -85,7 +85,7 @@ Most keyboards send what you type to a server. NOVA does not. It is an offline-f
 
 ## Install
 
-1. Download the signed APK from [Releases](https://github.com/Stephan6615/nova-ai-keyboard/releases/latest).
+1. Download the signed APK from [Releases](https://github.com/Stephan66151/nova-ai-keyboard/releases/latest).
 2. Open the file on your phone and allow "Install unknown apps" if Android asks.
 3. Open **NOVA AI Keyboard** → **Enable keyboard** → choose NOVA.
 4. In any text field, tap the globe key and pick **NOVA AI Keyboard**.
@@ -178,4 +178,4 @@ Issues and pull requests are welcome. Please keep the privacy rules: no analytic
 
 ## License
 
-Code: [MIT](LICENSE). Brand name, icon and store art: © 2026 Stephan6615, all rights reserved. Third-party names (Gemini, OpenAI, Apple) belong to their owners. This project is not affiliated with Google, OpenAI or Apple.
+Code: [MIT](LICENSE). Brand name, icon and store art: © 2026 Stephan66151, all rights reserved. Third-party names (Gemini, OpenAI, Apple) belong to their owners. This project is not affiliated with Google, OpenAI or Apple.

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Stephan6615/Stephan6615/main/assets/nova-icon.png" alt="NOVA AI Keyboard" width="120" />
+<img src="https://raw.githubusercontent.com/Stephan66151/Stephan66151/main/assets/nova-icon.png" alt="NOVA AI Keyboard" width="120" />
 
 # Hi, I'm Stephan 👋
 
@@ -8,7 +8,7 @@
 
 I build clean, private, fast Android apps. My current project is **NOVA AI Keyboard** — an AI keyboard with Tanglish and Tamil translation, 8 themes and zero tracking.
 
-[![GitHub](https://img.shields.io/badge/GitHub-Stephan6615-181717?logo=github)](https://github.com/Stephan6615)
+[![GitHub](https://img.shields.io/badge/GitHub-Stephan66151-181717?logo=github)](https://github.com/Stephan66151)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)](#-featured-project)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7f52ff?logo=kotlin&logoColor=white)](#-tech-stack)
 
@@ -18,11 +18,11 @@ I build clean, private, fast Android apps. My current project is **NOVA AI Keybo
 
 ## 🚀 Featured project
 
-<a href="https://github.com/Stephan6615/nova-ai-keyboard">
-  <img src="https://raw.githubusercontent.com/Stephan6615/Stephan6615/main/assets/feature-graphic.jpg" alt="NOVA AI Keyboard banner" width="100%" />
+<a href="https://github.com/Stephan66151/nova-ai-keyboard">
+  <img src="https://raw.githubusercontent.com/Stephan66151/Stephan66151/main/assets/feature-graphic.jpg" alt="NOVA AI Keyboard banner" width="100%" />
 </a>
 
-### [NOVA AI Keyboard](https://github.com/Stephan6615/nova-ai-keyboard)
+### [NOVA AI Keyboard](https://github.com/Stephan66151/nova-ai-keyboard)
 
 A private, offline-first Android keyboard with a built-in AI writing studio.
 
@@ -37,9 +37,9 @@ A private, offline-first Android keyboard with a built-in AI writing studio.
 | 🤖 **Bring your own AI** | Google Gemini, OpenAI or any OpenAI-compatible provider |
 | 📱 **Try it on the web** | [Live interactive demo and APK download](https://nova-ai-keyboard-m3kmv9-preview.freebuff.site) |
 
-[![Repo](https://img.shields.io/badge/Source-nova--ai--keyboard-8b5cf6?logo=github)](https://github.com/Stephan6615/nova-ai-keyboard)
+[![Repo](https://img.shields.io/badge/Source-nova--ai--keyboard-8b5cf6?logo=github)](https://github.com/Stephan66151/nova-ai-keyboard)
 [![Website](https://img.shields.io/badge/Website-live%20demo-22d3ee)](https://nova-ai-keyboard-m3kmv9-preview.freebuff.site)
-[![Download](https://img.shields.io/badge/Download-APK-facc15)](https://github.com/Stephan6615/nova-ai-keyboard/releases/latest)
+[![Download](https://img.shields.io/badge/Download-APK-facc15)](https://github.com/Stephan66151/nova-ai-keyboard/releases/latest)
 
 ---
 
@@ -63,8 +63,8 @@ A private, offline-first Android keyboard with a built-in AI writing studio.
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=Stephan6615&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=A78BFA&icon_color=22D3EE&text_color=F4F4FF" alt="Stephan's GitHub stats" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Stephan6615&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=A78BFA&text_color=F4F4FF" alt="Top languages" />
+<img height="165" src="https://github-readme-stats.vercel.app/api?username=Stephan66151&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=A78BFA&icon_color=22D3EE&text_color=F4F4FF" alt="Stephan's GitHub stats" />
+<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Stephan66151&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=A78BFA&text_color=F4F4FF" alt="Top languages" />
 
 </div>
 
@@ -72,7 +72,7 @@ A private, offline-first Android keyboard with a built-in AI writing studio.
 
 ## 📫 Contact
 
-- Open an issue on [nova-ai-keyboard](https://github.com/Stephan6615/nova-ai-keyboard/issues)
+- Open an issue on [nova-ai-keyboard](https://github.com/Stephan66151/nova-ai-keyboard/issues)
 - Read the [privacy policy](https://nova-ai-keyboard-m3kmv9-preview.freebuff.site/privacy.html)
 
 <div align="center">
