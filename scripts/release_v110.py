@@ -133,6 +133,26 @@ def put_file(owner_repo, path, content_bytes, message):
         print("  response:", res)
 
 
+def replace_asset(asset_name, path, ctype):
+    code, rel = api("GET", f"{API}/repos/{OWNER}/{REPO}/releases/tags/{TAG}")
+    if code != 200:
+        raise SystemExit(f"release not found: {code}")
+    rel_id = rel["id"]
+    code, assets = api("GET", f"{API}/repos/{OWNER}/{REPO}/releases/{rel_id}/assets")
+    for a in assets if isinstance(assets, list) else []:
+        if a["name"] == asset_name:
+            code, _ = api("DELETE", f"{API}/repos/{OWNER}/{REPO}/releases/assets/{a['id']}")
+            print("delete old", asset_name, "->", code)
+    code, res = api("POST",
+                    f"https://uploads.github.com/repos/{OWNER}/{REPO}/releases/{rel_id}/assets?name={asset_name}",
+                    Path(path).read_bytes(), content_type=ctype, timeout=600)
+    print("upload", asset_name, "->", code, (res or {}).get("browser_download_url") if isinstance(res, dict) else res)
+
+
+def ugc_asset():
+    replace_asset("nova-ugc-ad.mp4", ROOT / "docs/ugc/nova-ugc-ad.mp4", "video/mp4")
+
+
 def profile():
     put_file(f"{OWNER}/{OWNER}", "README.md",
              (ROOT / "github-profile/README.md").read_bytes(),
@@ -145,3 +165,5 @@ if __name__ == "__main__":
         release()
     if "profile" in steps:
         profile()
+    if "ugc" in steps:
+        ugc_asset()

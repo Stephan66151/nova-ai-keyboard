@@ -114,7 +114,7 @@ OpenAI is paid and billed by OpenAI. Any OpenAI-compatible endpoint also works.
 
 > Tutorial video: [How to get a Gemini API key](docs/tutorial/nova-gemini-api-key-tutorial.mp4) (also on the website, with subtitles in 26 languages).
 >
-> UGC short ad: [NOVA AI Keyboard in 31 seconds](docs/ugc/nova-ugc-ad.mp4) (vertical 9:16, real NOVA layout).
+> UGC short ad: [NOVA AI Keyboard in 52 seconds](docs/ugc/nova-ugc-ad.mp4) (vertical 9:16, real NOVA layout, English voiceover, Tamil kuthu music).
 
 ## Website
 
@@ -122,7 +122,7 @@ The website is a static site hosted on Cloudflare (always online, does not need 
 
 - **URL:** <https://nova-ai-keyboard-m3kmv9.freebuff.site>
 - **Language gate:** visitors pick one of 26 languages before entering. The page text and the tutorial video subtitles switch to that language.
-- **Videos:** the Gemini API key tutorial (with 26 subtitle tracks) and the 31-second UGC ad load only when you press play.
+- **Videos:** the Gemini API key tutorial (with 26 subtitle tracks) and the 52-second UGC ad load only when you press play.
 - **Lightweight:** no backdrop blur filters, no moving background blobs, no cursor tracking. Animations pause off screen.
 - Source: `website/public/`. Rebuild the language files and subtitles with `python scripts/make_site_i18n.py`.
 
