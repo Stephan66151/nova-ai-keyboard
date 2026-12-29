@@ -114,7 +114,7 @@ OpenAI is paid and billed by OpenAI. Any OpenAI-compatible endpoint also works.
 
 > Tutorial video: [How to get a Gemini API key](docs/tutorial/nova-gemini-api-key-tutorial.mp4) (also on the website, with subtitles in 26 languages).
 >
-> UGC short ad: [NOVA AI Keyboard in 52 seconds](docs/ugc/nova-ugc-ad.mp4) (vertical 9:16, real NOVA layout, English voiceover, Tamil kuthu music).
+> UGC short ad: [NOVA AI Keyboard in 52 seconds](docs/ugc/nova-ugc-ad.mp4) (vertical 9:16, real NOVA layout, English voiceover, Tamil cinema suspense score).
 
 ## Website
 
