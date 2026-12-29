@@ -45,14 +45,19 @@ class AiService(
         .build()
         .create(AiApi::class.java)
 
-    suspend fun generate(config: AiProviderConfig, tool: AiTool, input: String): AiResult {
+    suspend fun generate(
+        config: AiProviderConfig,
+        tool: AiTool,
+        input: String,
+        translateTarget: String? = null
+    ): AiResult {
         if (config.apiKey.isBlank()) {
             return AiResult.Failure("API key is missing. Add it in the NOVA app under AI settings.")
         }
         keyProviderMismatch(config.provider, config.apiKey)?.let {
             return AiResult.Failure(it)
         }
-        return complete(config, NovaPrompts.systemFor(tool), NovaPrompts.userFor(tool, input))
+        return complete(config, NovaPrompts.systemFor(tool, translateTarget), NovaPrompts.userFor(tool, input))
     }
 
     /**

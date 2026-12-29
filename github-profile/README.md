@@ -6,7 +6,7 @@
 
 ### Android developer · Kotlin &amp; Jetpack Compose · AI-first apps
 
-I build clean, private, fast Android apps. My current project is **NOVA AI Keyboard** — an AI keyboard with Tanglish and Tamil translation, 8 themes and zero tracking.
+I build clean, private, fast Android apps. My current project is **NOVA AI Keyboard** — an AI keyboard with 21 AI tools, translation into 40 languages, 8 themes and zero tracking.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Stephan66151-181717?logo=github)](https://github.com/Stephan66151)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)](#-featured-project)
@@ -28,17 +28,17 @@ A private, offline-first Android keyboard with a built-in AI writing studio.
 
 | | |
 | --- | --- |
-| ✦ **14 AI writing tools** | Grammar, spelling, rewrite, paraphrase, summarize, expand, shorten, AI reply, 8 tones |
-| 🌐 **Tanglish &amp; Tamil translation** | Tanglish → English, Tamil → English, English → Tamil, Mixed → English |
+| ✦ **21 AI tools and 8 tones** | Grammar, spelling, rewrite, paraphrase, summarize, expand, shorten, AI reply, 8 tones |
+| 🌐 **Translation into 40 languages** | Tanglish → English, Tamil → English, English → Tamil, Mixed → English and Translate to any language |
 | 😭 **iOS 26.4 emoji picker** | 9 categories, search, recents, favourites, skin tones, 3,963 emoji |
 | 🎨 **8 themes** | NOVA Dark, Pure Black, Midnight Purple, Ocean Blue, Minimal Grey, Typewriter, Frosted Glass, Liquid Glass |
-| 🎙 **Voice typing** | Hold-to-speak with an animated aurora mic, English (India / US) and Tamil (India) |
+| 🎙 **Voice typing** | Hold-to-speak with an animated aurora mic, live translation into 40 languages |
 | 🛡 **Private by design** | No account, no ads, no analytics, no server. API key encrypted with Android Keystore |
 | 🤖 **Bring your own AI** | Google Gemini, OpenAI or any OpenAI-compatible provider |
-| 📱 **Try it on the web** | [Live interactive demo and APK download](https://nova-ai-keyboard-m3kmv9-preview.freebuff.site) |
+| 📱 **Try it on the web** | [Live interactive demo and APK download](https://nova-ai-keyboard-m3kmv9.freebuff.site) |
 
 [![Repo](https://img.shields.io/badge/Source-nova--ai--keyboard-8b5cf6?logo=github)](https://github.com/Stephan66151/nova-ai-keyboard)
-[![Website](https://img.shields.io/badge/Website-live%20demo-22d3ee)](https://nova-ai-keyboard-m3kmv9-preview.freebuff.site)
+[![Website](https://img.shields.io/badge/Website-live%20demo-22d3ee)](https://nova-ai-keyboard-m3kmv9.freebuff.site)
 [![Download](https://img.shields.io/badge/Download-APK-facc15)](https://github.com/Stephan66151/nova-ai-keyboard/releases/latest)
 
 ---
@@ -73,7 +73,7 @@ A private, offline-first Android keyboard with a built-in AI writing studio.
 ## 📫 Contact
 
 - Open an issue on [nova-ai-keyboard](https://github.com/Stephan66151/nova-ai-keyboard/issues)
-- Read the [privacy policy](https://nova-ai-keyboard-m3kmv9-preview.freebuff.site/privacy.html)
+- Read the [privacy policy](https://nova-ai-keyboard-m3kmv9.freebuff.site/privacy.html)
 
 <div align="center">
 

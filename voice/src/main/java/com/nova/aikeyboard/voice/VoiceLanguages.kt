@@ -37,7 +37,31 @@ object VoiceLanguages {
         VoiceLanguage("fr", "French", "fr-FR", "French"),
         VoiceLanguage("es", "Spanish", "es-ES", "Spanish"),
         VoiceLanguage("de", "German", "de-DE", "German"),
-        VoiceLanguage("ar", "Arabic", "ar-SA", "Arabic")
+        VoiceLanguage("ar", "Arabic", "ar-SA", "Arabic"),
+        VoiceLanguage("gu", "Gujarati", "gu-IN", "Gujarati"),
+        VoiceLanguage("pa", "Punjabi", "pa-IN", "Punjabi"),
+        VoiceLanguage("or", "Odia", "or-IN", "Odia"),
+        VoiceLanguage("ur", "Urdu", "ur-PK", "Urdu"),
+        VoiceLanguage("ne", "Nepali", "ne-NP", "Nepali"),
+        VoiceLanguage("si", "Sinhala", "si-LK", "Sinhala"),
+        VoiceLanguage("id", "Indonesian", "id-ID", "Indonesian"),
+        VoiceLanguage("ms", "Malay", "ms-MY", "Malay"),
+        VoiceLanguage("vi", "Vietnamese", "vi-VN", "Vietnamese"),
+        VoiceLanguage("fil", "Filipino", "fil-PH", "Filipino"),
+        VoiceLanguage("tr", "Turkish", "tr-TR", "Turkish"),
+        VoiceLanguage("ru", "Russian", "ru-RU", "Russian"),
+        VoiceLanguage("uk", "Ukrainian", "uk-UA", "Ukrainian"),
+        VoiceLanguage("pl", "Polish", "pl-PL", "Polish"),
+        VoiceLanguage("nl", "Dutch", "nl-NL", "Dutch"),
+        VoiceLanguage("pt", "Portuguese", "pt-BR", "Portuguese"),
+        VoiceLanguage("it", "Italian", "it-IT", "Italian"),
+        VoiceLanguage("el", "Greek", "el-GR", "Greek"),
+        VoiceLanguage("he", "Hebrew", "he-IL", "Hebrew"),
+        VoiceLanguage("fa", "Persian", "fa-IR", "Persian"),
+        VoiceLanguage("sv", "Swedish", "sv-SE", "Swedish"),
+        VoiceLanguage("cs", "Czech", "cs-CZ", "Czech"),
+        VoiceLanguage("ro", "Romanian", "ro-RO", "Romanian"),
+        VoiceLanguage("sw", "Swahili", "sw-KE", "Swahili")
     )
 
     /** BCP-47 tags passed to the speech recognizer when auto detect is on. */

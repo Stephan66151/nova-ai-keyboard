@@ -360,12 +360,17 @@ class NovaKeyboardSession(
                 )
                 return@launch
             }
-            when (val result = aiService.generate(config, tool, source)) {
+            val translateTarget = if (tool == AiTool.TRANSLATE_TO) {
+                VoiceLanguages.byCode(settings.translateTargetLanguage).promptName
+            } else {
+                null
+            }
+            when (val result = aiService.generate(config, tool, source, translateTarget)) {
                 is AiResult.Success -> {
                     aiState = AiUiState.Result(tool, source, wholeField, result.text)
                     runCatching {
                         withContext(Dispatchers.IO) {
-                            historyRepository.record(tool.displayName, config.provider.label, source, result.text)
+                            historyRepository.record(aiToolTitle(tool), config.provider.label, source, result.text)
                         }
                     }
                 }
@@ -512,6 +517,19 @@ class NovaKeyboardSession(
     fun setVoiceLanguage(tag: String) {
         scope.launch { settingsRepository.update { it.copy(voiceLanguage = tag) } }
     }
+
+    /** Picks the target language for the "Translate to any language" AI tool. */
+    fun setTranslateTargetLanguage(code: String) {
+        scope.launch { settingsRepository.update { it.copy(translateTargetLanguage = code) } }
+    }
+
+    /** Title shown in the AI panel for a tool. Adds the target for Translate to any language. */
+    fun aiToolTitle(tool: AiTool): String =
+        if (tool == AiTool.TRANSLATE_TO) {
+            "Translate → ${VoiceLanguages.byCode(settings.translateTargetLanguage).label}"
+        } else {
+            tool.displayName
+        }
 
     private fun cancelVoice() {
         voiceJob?.cancel()

@@ -57,6 +57,7 @@ data class KeyboardSettings(
     val liveTranslateEnabled: Boolean = true,
     val voiceInputLanguage: String = "auto",
     val voiceTargetLanguage: String = "en",
+    val translateTargetLanguage: String = "ta",
     val voiceOutputMode: VoiceOutputMode = VoiceOutputMode.BOTH,
     val voiceInsertMode: VoiceInsertMode = VoiceInsertMode.TRANSLATION_ONLY,
     val voiceFavouriteTargets: Set<String> = emptySet(),

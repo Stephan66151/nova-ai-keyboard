@@ -166,7 +166,12 @@ internal fun SelectChip(
 }
 
 @Composable
-internal fun ToolButton(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun ToolButton(
+    label: String,
+    modifier: Modifier = Modifier,
+    selected: Boolean = false,
+    onClick: () -> Unit
+) {
     val palette = LocalNovaPalette.current
     val feedback = LocalKeyFeedback.current
     val interaction = remember { MutableInteractionSource() }
@@ -175,8 +180,8 @@ internal fun ToolButton(label: String, modifier: Modifier = Modifier, onClick: (
         modifier = modifier
             .height(40.dp)
             .clip(shape)
-            .background(palette.keyCap)
-            .border(1.dp, palette.keyBorder, shape)
+            .background(if (selected) palette.accent else palette.keyCap)
+            .border(1.dp, if (selected) palette.accentLight else palette.keyBorder, shape)
             .clickable(interactionSource = interaction, indication = null) {
                 feedback()
                 onClick()
@@ -186,7 +191,7 @@ internal fun ToolButton(label: String, modifier: Modifier = Modifier, onClick: (
     ) {
         Text(
             text = label,
-            color = palette.keyText,
+            color = if (selected) Color.White else palette.keyText,
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium,
             maxLines = 1,

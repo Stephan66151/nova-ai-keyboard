@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.200
+Cómo obtener su clave API gratuita de Google Gemini para el teclado NOVA AI.
+
+2
+00:00:03.200 --> 00:00:06.600
+Tarda aproximadamente un minuto. Primero, abre tu navegador.
+
+3
+00:00:06.800 --> 00:00:12.900
+Vaya a aistudio.google.com/apikey.
+
+4
+00:00:13.000 --> 00:00:16.600
+Inicia sesión con tu cuenta de Google. Ahora toque Crear clave API.
+
+5
+00:00:16.700 --> 00:00:20.900
+Elija un proyecto existente o deje que Google cree uno nuevo para usted.
+
+6
+00:00:21.000 --> 00:00:25.300
+Copia la clave. Una clave de Géminis suele comenzar con AIza o AQ.
+
+7
+00:00:25.400 --> 00:00:28.100
+Mantenlo en privado.
+
+8
+00:00:28.200 --> 00:00:31.100
+A continuación, abra la aplicación NOVA AI Keyboard y toque Configuración de AI.
+
+9
+00:00:31.200 --> 00:00:35.900
+Elija Google Géminis. Pega tu clave y toca Probar conexión.
+
+10
+00:00:36.000 --> 00:00:40.800
+Cuando la conexión sea exitosa, estará listo.
+
+11
+00:00:40.900 --> 00:00:46.300
+Abra cualquier campo de texto e intente Gramática, Traducir o Reescribir.
+
+12
+00:00:46.400 --> 00:00:50.900
+NOVA almacena su clave cifrada con Android Keystore, solo en su teléfono.
+
+13
+00:00:51.000 --> 00:00:53.300
+El nivel gratuito de Gemini tiene límites diarios.
+
+14
+00:00:53.400 --> 00:00:55.900
+Ahora escribe de forma más inteligente con NOVA.

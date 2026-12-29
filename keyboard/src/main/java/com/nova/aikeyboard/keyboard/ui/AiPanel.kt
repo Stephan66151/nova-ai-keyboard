@@ -1,6 +1,7 @@
 package com.nova.aikeyboard.keyboard.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -26,11 +28,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nova.aikeyboard.ai.AiTool
 import com.nova.aikeyboard.ai.ToolGroup
-import com.nova.aikeyboard.ai.displayName
 import com.nova.aikeyboard.designsystem.theme.LocalNovaPalette
 import com.nova.aikeyboard.keyboard.AiChooserKind
 import com.nova.aikeyboard.keyboard.AiUiState
 import com.nova.aikeyboard.keyboard.NovaKeyboardSession
+import com.nova.aikeyboard.voice.VoiceLanguages
 
 @Composable
 fun AiPanel(session: NovaKeyboardSession, modifier: Modifier = Modifier) {
@@ -65,17 +67,18 @@ private fun ColumnScope.ChooserContent(session: NovaKeyboardSession, state: AiUi
     val subtitle = when (state.kind) {
         AiChooserKind.ALL -> "Pick a tool. NOVA uses your selected text first, otherwise the whole field."
         AiChooserKind.TONE -> "Pick a tone. NOVA rewrites your text in that tone."
-        AiChooserKind.TRANSLATE -> "Tanglish and Tamil translation uses your AI provider. It does not translate word by word."
+        AiChooserKind.TRANSLATE -> "Tanglish, Tamil and 40+ world languages. Pick a direction, or choose any target language below."
     }
     val sections: List<Pair<String, List<AiTool>>> = when (state.kind) {
         AiChooserKind.ALL -> listOf(
             "Writing" to AiTool.entries.filter { it.group == ToolGroup.WRITE || it.group == ToolGroup.REPLY },
             "Tone" to AiTool.entries.filter { it.group == ToolGroup.TONE },
-            "Translate (Tanglish & Tamil)" to AiTool.entries.filter { it.group == ToolGroup.TRANSLATE }
+            "Translate (40+ languages)" to AiTool.entries.filter { it.group == ToolGroup.TRANSLATE }
         )
         AiChooserKind.TONE -> listOf("Tone" to AiTool.entries.filter { it.group == ToolGroup.TONE })
-        AiChooserKind.TRANSLATE -> listOf("Translate" to AiTool.entries.filter { it.group == ToolGroup.TRANSLATE })
+        AiChooserKind.TRANSLATE -> listOf("Quick translate" to AiTool.entries.filter { it.group == ToolGroup.TRANSLATE })
     }
+    val targetLanguage = VoiceLanguages.byCode(session.settings.translateTargetLanguage)
     Column(
         modifier = Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -101,6 +104,32 @@ private fun ColumnScope.ChooserContent(session: NovaKeyboardSession, state: AiUi
                 }
             }
         }
+        if (state.kind == AiChooserKind.TRANSLATE) {
+            Text(
+                text = "Translate to any language",
+                color = palette.muted,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 0.6.sp
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                for (language in VoiceLanguages.all) {
+                    ToolButton(
+                        label = language.label,
+                        modifier = Modifier.width(112.dp),
+                        selected = language.code == targetLanguage.code
+                    ) { session.setTranslateTargetLanguage(language.code) }
+                }
+            }
+            ActionButton(
+                text = "Translate to ${targetLanguage.label}",
+                modifier = Modifier.fillMaxWidth(),
+                primary = true
+            ) { session.runAiTool(AiTool.TRANSLATE_TO) }
+        }
     }
 }
 
@@ -108,7 +137,7 @@ private fun ColumnScope.ChooserContent(session: NovaKeyboardSession, state: AiUi
 private fun ColumnScope.LoadingContent(session: NovaKeyboardSession, state: AiUiState.Loading) {
     val palette = LocalNovaPalette.current
     PanelHeader(
-        title = state.tool.displayName,
+        title = session.aiToolTitle(state.tool),
         subtitle = if (state.wholeField) "Using the whole field" else "Using your selected text",
         onClose = { session.cancelAi() }
     )
@@ -138,7 +167,7 @@ private fun ColumnScope.LoadingContent(session: NovaKeyboardSession, state: AiUi
 private fun ColumnScope.ErrorContent(session: NovaKeyboardSession, state: AiUiState.Error) {
     val palette = LocalNovaPalette.current
     PanelHeader(
-        title = state.tool?.displayName ?: "NOVA AI",
+        title = state.tool?.let { session.aiToolTitle(it) } ?: "NOVA AI",
         onClose = { session.closePanel() }
     )
     Box(
@@ -167,7 +196,7 @@ private fun ColumnScope.ErrorContent(session: NovaKeyboardSession, state: AiUiSt
 private fun ColumnScope.ResultContent(session: NovaKeyboardSession, state: AiUiState.Result) {
     val palette = LocalNovaPalette.current
     PanelHeader(
-        title = state.tool.displayName,
+        title = session.aiToolTitle(state.tool),
         subtitle = if (state.wholeField) "Result for the whole field" else "Result for your selected text",
         onClose = { session.rejectAiResult() }
     )

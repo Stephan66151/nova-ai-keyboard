@@ -25,3 +25,9 @@ emoji/src/main/assets/fonts/*.otf
 /store/*-src.jpg
 /store/phone-current.png
 /.freebuff/
+
+# UGC video source photos
+/store/ugc-*.jpg
+
+# Python cache
+__pycache__/

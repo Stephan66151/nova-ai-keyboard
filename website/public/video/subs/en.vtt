@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.200
+How to get your free Google Gemini API key for NOVA AI Keyboard.
+
+2
+00:00:03.200 --> 00:00:06.600
+It takes about one minute. First, open your browser.
+
+3
+00:00:06.800 --> 00:00:12.900
+Go to aistudio.google.com/apikey.
+
+4
+00:00:13.000 --> 00:00:16.600
+Sign in with your Google account. Now tap Create API key.
+
+5
+00:00:16.700 --> 00:00:20.900
+Pick an existing project, or let Google create a new one for you.
+
+6
+00:00:21.000 --> 00:00:25.300
+Copy the key. A Gemini key usually starts with AIza, or AQ.
+
+7
+00:00:25.400 --> 00:00:28.100
+Keep it private.
+
+8
+00:00:28.200 --> 00:00:31.100
+Next, open the NOVA AI Keyboard app and tap AI Settings.
+
+9
+00:00:31.200 --> 00:00:35.900
+Choose Google Gemini. Paste your key, and tap Test connection.
+
+10
+00:00:36.000 --> 00:00:40.800
+When the connection succeeds, you are ready.
+
+11
+00:00:40.900 --> 00:00:46.300
+Open any text field, and try Grammar, Translate, or Rewrite.
+
+12
+00:00:46.400 --> 00:00:50.900
+NOVA stores your key encrypted with Android Keystore, only on your phone.
+
+13
+00:00:51.000 --> 00:00:53.300
+The Gemini free tier has daily limits.
+
+14
+00:00:53.400 --> 00:00:55.900
+Now type smarter, with NOVA.

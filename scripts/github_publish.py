@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.github.com"
 OWNER = "Stephan66151"
 REPO = "nova-ai-keyboard"
-SITE = "https://nova-ai-keyboard-m3kmv9-preview.freebuff.site"
+SITE = "https://nova-ai-keyboard-m3kmv9.freebuff.site"
 
 
 def get_token():

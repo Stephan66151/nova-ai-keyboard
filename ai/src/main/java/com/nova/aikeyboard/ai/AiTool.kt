@@ -26,7 +26,8 @@ enum class AiTool(val label: String, val group: ToolGroup) {
     TANGLISH_TO_ENGLISH("Tanglish → English", ToolGroup.TRANSLATE),
     TAMIL_TO_ENGLISH("Tamil → English", ToolGroup.TRANSLATE),
     ENGLISH_TO_TAMIL("English → Tamil", ToolGroup.TRANSLATE),
-    MIXED_TO_ENGLISH("Mixed → English", ToolGroup.TRANSLATE);
+    MIXED_TO_ENGLISH("Mixed → English", ToolGroup.TRANSLATE),
+    TRANSLATE_TO("Translate to…", ToolGroup.TRANSLATE);
 
     val isTone: Boolean get() = group == ToolGroup.TONE
 }
@@ -50,7 +51,7 @@ object NovaPrompts {
         "\"naan konjam late ah varen\" -> \"I'll be a little late.\""
     ).joinToString("\n")
 
-    fun systemFor(tool: AiTool): String = BASE + " " + when (tool) {
+    fun systemFor(tool: AiTool, translateTarget: String? = null): String = BASE + " " + when (tool) {
         AiTool.GRAMMAR ->
             "Correct grammar and spelling mistakes. Keep the meaning, language and tone. Return only the corrected text."
         AiTool.SPELLING ->
@@ -81,12 +82,22 @@ object NovaPrompts {
         AiTool.MIXED_TO_ENGLISH ->
             "The text mixes Tamil (Tamil script or Tanglish) and English. Translate the whole sentence into natural English. " +
                 "Preserve the meaning and intent. Return only the English translation."
+        AiTool.TRANSLATE_TO -> translateSystem(translateTarget)
         else ->
             if (tool.isTone) {
                 "Rewrite the text in a ${tool.label.lowercase()} tone. Keep the meaning and the original language. Return only the rewritten text."
             } else {
                 "Improve the text."
             }
+    }
+
+    /** Prompt for the "Translate to any language" tool. Source language is detected by the model. */
+    fun translateSystem(targetLanguage: String?): String {
+        val target = targetLanguage?.trim()?.takeIf { it.isNotEmpty() } ?: "English"
+        return "Detect the source language automatically and translate the text into natural $target. " +
+            "Translate the meaning of the whole sentence, not word by word. Preserve the speaker's intent, tone and names. " +
+            "Understand romanised Indian languages such as Tanglish and mixed English words. " +
+            "If the text is already in $target, return it unchanged. Return only the translation."
     }
 
     fun userFor(tool: AiTool, input: String): String = "Text:\n$input"

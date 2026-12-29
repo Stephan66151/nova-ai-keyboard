@@ -4,7 +4,7 @@
 
 # NOVA AI Keyboard
 
-**A private, fast Android keyboard with AI writing tools, Tanglish &amp; Tamil translation, 8 themes, voice typing and the iOS emoji picker.**
+**A private, fast Android keyboard with 21 AI tools, translation into 40 languages, Tanglish &amp; Tamil translation, 8 themes, voice typing and the iOS emoji picker.**
 
 [![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-3ddc84?logo=android&logoColor=white)](#requirements)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.x-7f52ff?logo=kotlin&logoColor=white)](#tech-stack)
@@ -13,7 +13,7 @@
 [![Privacy](https://img.shields.io/badge/privacy-no%20ads%20%C2%B7%20no%20tracking-22d3ee)](docs/privacy-policy.html)
 [![License](https://img.shields.io/badge/license-MIT-facc15)](LICENSE)
 
-[Website](https://nova-ai-keyboard-m3kmv9-preview.freebuff.site) · [Download APK](https://github.com/Stephan66151/nova-ai-keyboard/releases/latest) · [Gemini API key guide](#ai-setup) · [Privacy policy](docs/privacy-policy.html)
+[Website](https://nova-ai-keyboard-m3kmv9.freebuff.site) · [Download APK](https://github.com/Stephan66151/nova-ai-keyboard/releases/latest) · [Gemini API key guide](#ai-setup) · [Privacy policy](docs/privacy-policy.html)
 
 </div>
 
@@ -38,10 +38,12 @@ Most keyboards send what you type to a server. NOVA does not. It is an offline-f
 - Search / Go action key in search fields, return arrow everywhere else.
 - Emoji key and globe keyboard switcher.
 
-### AI writing tools (14)
+### AI writing tools (21 tools and tones)
 - Grammar, Spelling, Rewrite, Paraphrase, Summarize, Expand, Shorten and AI Reply.
-- 8 message tones.
-- 4 translation directions: Tanglish → English, Tamil → English, English → Tamil, Mixed → English.
+- 8 message tones: Professional, Friendly, Casual, Formal, Confident, Polite, Simple, Natural.
+- 5 translation tools: Tanglish → English, Tamil → English, English → Tamil, Mixed → English, and **Translate to any language**.
+- **40 languages** for translation and NOVA Live Voice: English, Tamil, Hindi, Telugu, Malayalam, Kannada, Bengali, Marathi, Gujarati, Punjabi, Odia, Urdu, Nepali, Sinhala, Arabic, Japanese, Korean, Chinese, Thai, Vietnamese, Indonesian, Malay, Filipino, Turkish, French, Spanish, German, Italian, Portuguese, Dutch, Russian, Ukrainian, Polish, Czech, Romanian, Greek, Hebrew, Persian, Swedish and Swahili.
+- Pick the target language in **Translate → Translate to any language**, then tap **Translate to &lt;language&gt;**.
 - Every result is a preview. You choose **Insert** or **Reject**.
 - Works with Google Gemini, OpenAI and any OpenAI-compatible provider.
 - Automatic provider detection for `AIza…`, `AQ.…` and `sk-…` keys, with a one-tap connection test.
@@ -53,7 +55,7 @@ Most keyboards send what you type to a server. NOVA does not. It is an offline-f
 
 ### Voice
 - Hold-to-speak mic with a spinning aurora disc, wave rings and a live sound line.
-- Android speech recognition in English (India), English (US) and Tamil (India).
+- NOVA Live Voice translates speech into any of 40 languages and types it for you.
 - Partial results and clear error messages.
 
 ### Themes and feel
@@ -110,7 +112,19 @@ The default model is `gemini-3.5-flash-lite`. The free tier has daily limits.
 
 OpenAI is paid and billed by OpenAI. Any OpenAI-compatible endpoint also works.
 
-> Tutorial video: [How to get a Gemini API key](docs/tutorial/nova-gemini-api-key-tutorial.mp4) (also on the website).
+> Tutorial video: [How to get a Gemini API key](docs/tutorial/nova-gemini-api-key-tutorial.mp4) (also on the website, with subtitles in 26 languages).
+>
+> UGC short ad: [NOVA AI Keyboard in 31 seconds](docs/ugc/nova-ugc-ad.mp4) (vertical 9:16, real NOVA layout).
+
+## Website
+
+The website is a static site hosted on Cloudflare (always online, does not need a laptop).
+
+- **URL:** <https://nova-ai-keyboard-m3kmv9.freebuff.site>
+- **Language gate:** visitors pick one of 26 languages before entering. The page text and the tutorial video subtitles switch to that language.
+- **Videos:** the Gemini API key tutorial (with 26 subtitle tracks) and the 31-second UGC ad load only when you press play.
+- **Lightweight:** no backdrop blur filters, no moving background blobs, no cursor tracking. Animations pause off screen.
+- Source: `website/public/`. Rebuild the language files and subtitles with `python scripts/make_site_i18n.py`.
 
 ## Build
 
@@ -154,7 +168,7 @@ Without it, use the system emoji style. Do not publish an app with Apple's emoji
 ```
 app/           App shell, screens, view models, Hilt DI
 keyboard/      IME service, keyboard engine, layouts, suggestions, clipboard
-ai/            AI providers (Gemini, OpenAI), prompts, Tanglish/Tamil translation
+ai/            AI providers (Gemini, OpenAI), prompts, Tanglish/Tamil and 40-language translation
 emoji/         Emoji catalog, picker, categories, search, iOS font loading
 voice/         Speech recognition
 translation/   Tanglish / Tamil translation data
@@ -162,6 +176,8 @@ designsystem/  Theme, palettes, components
 docs/          Privacy policy, install guide, Play release notes
 website/       Marketing website (static, deployed on Cloudflare)
 store/         Play Store graphics (512 icon, 1024×500 feature graphic)
+docs/tutorial/ Gemini API key tutorial video
+docs/ugc/      UGC short ad video
 ```
 
 ## Tech stack

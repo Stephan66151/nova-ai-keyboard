@@ -60,6 +60,7 @@ private object SettingKeys {
     val liveTranslate = booleanPreferencesKey("live_translate_enabled")
     val voiceInputLanguage = stringPreferencesKey("voice_input_language")
     val voiceTargetLanguage = stringPreferencesKey("voice_target_language")
+    val translateTargetLanguage = stringPreferencesKey("translate_target_language")
     val voiceOutputMode = stringPreferencesKey("voice_output_mode")
     val voiceInsertMode = stringPreferencesKey("voice_insert_mode")
     val voiceFavouriteTargets = stringSetPreferencesKey("voice_favourite_targets")
@@ -133,6 +134,7 @@ private fun Preferences.toSettings(): KeyboardSettings {
         liveTranslateEnabled = this[SettingKeys.liveTranslate] ?: defaults.liveTranslateEnabled,
         voiceInputLanguage = this[SettingKeys.voiceInputLanguage] ?: defaults.voiceInputLanguage,
         voiceTargetLanguage = this[SettingKeys.voiceTargetLanguage] ?: defaults.voiceTargetLanguage,
+        translateTargetLanguage = this[SettingKeys.translateTargetLanguage] ?: defaults.translateTargetLanguage,
         voiceOutputMode = outputMode,
         voiceInsertMode = insertMode,
         voiceFavouriteTargets = this[SettingKeys.voiceFavouriteTargets] ?: defaults.voiceFavouriteTargets,
@@ -165,6 +167,7 @@ private fun MutablePreferences.write(settings: KeyboardSettings) {
     this[SettingKeys.liveTranslate] = settings.liveTranslateEnabled
     this[SettingKeys.voiceInputLanguage] = settings.voiceInputLanguage
     this[SettingKeys.voiceTargetLanguage] = settings.voiceTargetLanguage
+    this[SettingKeys.translateTargetLanguage] = settings.translateTargetLanguage
     this[SettingKeys.voiceOutputMode] = settings.voiceOutputMode.name
     this[SettingKeys.voiceInsertMode] = settings.voiceInsertMode.name
     this[SettingKeys.voiceFavouriteTargets] = settings.voiceFavouriteTargets

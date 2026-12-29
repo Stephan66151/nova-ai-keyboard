@@ -1,32 +1,80 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" class="has-gate">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOVA AI Keyboard — AI keyboard for Android</title>
-<meta name="description" content="NOVA AI Keyboard is a private, fast Android keyboard with AI writing tools, Tanglish and Tamil translation, 8 themes, voice typing and an iOS emoji picker. Bring your own Gemini or OpenAI key.">
+<meta name="description" content="NOVA AI Keyboard is a private, fast Android keyboard with 21 AI tools, translation into 40 languages, Tanglish and Tamil translation, 8 themes, voice typing and an iOS emoji picker. Bring your own Gemini or OpenAI key.">
 <meta name="theme-color" content="#06060f">
 <meta property="og:title" content="NOVA AI Keyboard">
-<meta property="og:description" content="Type smarter. Write in any language. Look incredible. AI keyboard for Android with Tanglish and Tamil translation.">
+<meta property="og:description" content="Type smarter. Translate into 40 languages. AI keyboard for Android with Tanglish and Tamil translation.">
 <meta property="og:image" content="assets/og-image.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="styles.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){try{
+var RTL={ur:1,ar:1};
+var L={en:1,ta:1,hi:1,te:1,ml:1,kn:1,bn:1,mr:1,gu:1,pa:1,or:1,ur:1,ar:1,es:1,fr:1,de:1,pt:1,it:1,ru:1,tr:1,id:1,th:1,vi:1,ja:1,ko:1,zh:1};
+var c=localStorage.getItem("nova_lang");
+if(c&&L[c]){var d=document.documentElement;d.classList.remove("has-gate");d.lang=c;d.dir=RTL[c]?"rtl":"ltr";window.__NOVA_LANG=c;}
+}catch(e){}})();
+</script>
 </head>
 <body>
 
-<div class="bg-aurora" aria-hidden="true">
-  <span class="blob b1"></span>
-  <span class="blob b2"></span>
-  <span class="blob b3"></span>
-  <span class="blob b4"></span>
-  <div class="grid-overlay"></div>
-  <div class="noise"></div>
+<!-- LANGUAGE GATE -->
+<div class="lang-gate" id="langGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <div class="gate-brand">
+      <img src="assets/icon-192.png" alt="" width="46" height="46">
+      <div><strong>NOVA AI Keyboard</strong><small id="gateTag">Language · மொழி · भाषा</small></div>
+    </div>
+    <h1 id="gateTitle">Choose your language</h1>
+    <p id="gateSub">Select your language to enter the website. The tutorial video plays with subtitles in your language.</p>
+    <div class="lang-grid" id="langGrid" data-noi18n>
+      <button type="button" class="lang-opt" data-lang="en" lang="en"><b>English</b><small>English</small></button>
+      <button type="button" class="lang-opt" data-lang="ta" lang="ta"><b>தமிழ்</b><small>Tamil</small></button>
+      <button type="button" class="lang-opt" data-lang="hi" lang="hi"><b>हिन्दी</b><small>Hindi</small></button>
+      <button type="button" class="lang-opt" data-lang="te" lang="te"><b>తెలుగు</b><small>Telugu</small></button>
+      <button type="button" class="lang-opt" data-lang="ml" lang="ml"><b>മലയാളം</b><small>Malayalam</small></button>
+      <button type="button" class="lang-opt" data-lang="kn" lang="kn"><b>ಕನ್ನಡ</b><small>Kannada</small></button>
+      <button type="button" class="lang-opt" data-lang="bn" lang="bn"><b>বাংলা</b><small>Bengali</small></button>
+      <button type="button" class="lang-opt" data-lang="mr" lang="mr"><b>मराठी</b><small>Marathi</small></button>
+      <button type="button" class="lang-opt" data-lang="gu" lang="gu"><b>ગુજરાતી</b><small>Gujarati</small></button>
+      <button type="button" class="lang-opt" data-lang="pa" lang="pa"><b>ਪੰਜਾਬੀ</b><small>Punjabi</small></button>
+      <button type="button" class="lang-opt" data-lang="or" lang="or"><b>ଓଡ଼ିଆ</b><small>Odia</small></button>
+      <button type="button" class="lang-opt" data-lang="ur" lang="ur"><b>اردو</b><small>Urdu</small></button>
+      <button type="button" class="lang-opt" data-lang="ar" lang="ar"><b>العربية</b><small>Arabic</small></button>
+      <button type="button" class="lang-opt" data-lang="es" lang="es"><b>Español</b><small>Spanish</small></button>
+      <button type="button" class="lang-opt" data-lang="fr" lang="fr"><b>Français</b><small>French</small></button>
+      <button type="button" class="lang-opt" data-lang="de" lang="de"><b>Deutsch</b><small>German</small></button>
+      <button type="button" class="lang-opt" data-lang="pt" lang="pt"><b>Português</b><small>Portuguese</small></button>
+      <button type="button" class="lang-opt" data-lang="it" lang="it"><b>Italiano</b><small>Italian</small></button>
+      <button type="button" class="lang-opt" data-lang="ru" lang="ru"><b>Русский</b><small>Russian</small></button>
+      <button type="button" class="lang-opt" data-lang="tr" lang="tr"><b>Türkçe</b><small>Turkish</small></button>
+      <button type="button" class="lang-opt" data-lang="id" lang="id"><b>Bahasa Indonesia</b><small>Indonesian</small></button>
+      <button type="button" class="lang-opt" data-lang="th" lang="th"><b>ไทย</b><small>Thai</small></button>
+      <button type="button" class="lang-opt" data-lang="vi" lang="vi"><b>Tiếng Việt</b><small>Vietnamese</small></button>
+      <button type="button" class="lang-opt" data-lang="ja" lang="ja"><b>日本語</b><small>Japanese</small></button>
+      <button type="button" class="lang-opt" data-lang="ko" lang="ko"><b>한국어</b><small>Korean</small></button>
+      <button type="button" class="lang-opt" data-lang="zh" lang="zh"><b>简体中文</b><small>Chinese (Simplified)</small></button>
+    </div>
+    <div class="gate-actions">
+      <button type="button" class="cta-btn big" id="gateContinue" disabled>Continue →</button>
+    </div>
+    <p class="gate-note" id="gateNote">You can change the language any time from the top of the page.</p>
+  </div>
 </div>
-<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<noscript><style>.has-gate .lang-gate{display:none}.has-gate .site{display:block}</style></noscript>
+
+<div class="site" id="site">
+
+<div class="bg-aurora" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
   <a class="brand" href="#top">
@@ -41,6 +89,10 @@
     <a href="#faq">FAQ</a>
   </nav>
   <div class="nav-actions">
+    <button type="button" class="lang-btn" id="langBtn" aria-label="Change language" title="Change language" data-noi18n>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 9h-3a15.6 15.6 0 0 0-1.2-5.3A8 8 0 0 1 18.9 11zM12 4.1c.9 1.2 1.7 3.4 1.9 6.9h-3.8c.2-3.5 1-5.7 1.9-6.9zM5.1 11h3c.1-1.9.5-3.7 1.2-5.3A8 8 0 0 0 5.1 11zm0 2h3c.1 1.9.5 3.7 1.2 5.3A8 8 0 0 1 5.1 13zm5 0h3.8c-.2 3.5-1 5.7-1.9 6.9-.9-1.2-1.7-3.4-1.9-6.9zm4.6 5.3c.7-1.6 1.1-3.4 1.2-5.3h3a8 8 0 0 1-4.2 5.3z"/></svg>
+      <span id="langBtnLabel">EN</span>
+    </button>
     <a class="ghost-btn" href="https://github.com/Stephan66151/nova-ai-keyboard" target="_blank" rel="noopener">
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
       GitHub
@@ -55,13 +107,13 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-copy">
-      <div class="eyebrow reveal"><span class="dot"></span> v1.0.0 · Android 8.0+ · Free · Bring your own AI key</div>
+      <div class="eyebrow reveal"><span class="dot"></span> v1.1.0 · Android 8.0+ · Free · Bring your own AI key</div>
       <h1 class="reveal">Type. Think.<br>Translate.<br><span class="grad-text">NOVA does the rest.</span></h1>
-      <p class="lead reveal">A private, lightning-fast Android keyboard with 14 AI writing tools, Tanglish and Tamil translation, 8 hand-crafted themes, hold-to-speak voice typing and the iOS 26.4 emoji picker. No account. No ads. No tracking.</p>
+      <p class="lead reveal">A private, lightning-fast Android keyboard with 21 AI tools, translation into 40 languages, 8 hand-crafted themes, hold-to-speak voice typing and the iOS 26.4 emoji picker. No account. No ads. No tracking.</p>
       <div class="hero-buttons reveal">
         <a class="cta-btn big" href="#download">
           <span class="btn-icon">⬇</span> Download APK
-          <span class="btn-meta">v1.0.0 · 42.5 MB</span>
+          <span class="btn-meta">v1.1.0 · 42.5 MB</span>
         </a>
         <a class="ghost-btn big" href="#tutorial">▶ Gemini API key tutorial</a>
       </div>
@@ -95,18 +147,18 @@
           <div class="hero-kb" id="heroKeyboard"></div>
         </div>
       </div>
-      <div class="float-chip fc1">✦ 14 AI tools</div>
+      <div class="float-chip fc1">✦ 21 AI tools</div>
       <div class="float-chip fc2">😭 iOS 26.4 emoji</div>
       <div class="float-chip fc3">⌨ 8 themes</div>
-      <div class="float-chip fc4">🎙 Aurora voice</div>
+      <div class="float-chip fc4">🌐 40 languages</div>
     </div>
   </section>
 
   <!-- STATS -->
   <section class="stats reveal" aria-label="NOVA in numbers">
-    <div class="stat"><b data-count="14">0</b><span>AI writing tools</span></div>
+    <div class="stat"><b data-count="21">0</b><span>AI tools and tones</span></div>
     <div class="stat"><b data-count="8">0</b><span>Keyboard themes</span></div>
-    <div class="stat"><b data-count="4">0</b><span>Translation directions</span></div>
+    <div class="stat"><b data-count="40">0</b><span>Languages</span></div>
     <div class="stat"><b data-count="3963">0</b><span>Emoji supported</span></div>
     <div class="stat"><b data-count="0">0</b><span>Ads, accounts, trackers</span></div>
   </section>
@@ -114,8 +166,8 @@
   <!-- MARQUEE -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>AI Grammar</span><span>✦</span><span>Spelling fix</span><span>✦</span><span>Rewrite</span><span>✦</span><span>Paraphrase</span><span>✦</span><span>Summarize</span><span>✦</span><span>Expand</span><span>✦</span><span>Shorten</span><span>✦</span><span>AI Reply</span><span>✦</span><span>8 Tones</span><span>✦</span><span>Tanglish → English</span><span>✦</span><span>Tamil → English</span><span>✦</span><span>English → Tamil</span><span>✦</span><span>Mixed → English</span><span>✦</span><span>Voice typing</span><span>✦</span><span>Emoji picker</span><span>✦</span><span>Clipboard</span><span>✦</span><span>Liquid Glass</span><span>✦</span><span>Typewriter</span><span>✦</span><span>Frosted Glass</span><span>✦</span>
-      <span>AI Grammar</span><span>✦</span><span>Spelling fix</span><span>✦</span><span>Rewrite</span><span>✦</span><span>Paraphrase</span><span>✦</span><span>Summarize</span><span>✦</span><span>Expand</span><span>✦</span><span>Shorten</span><span>✦</span><span>AI Reply</span><span>✦</span><span>8 Tones</span><span>✦</span><span>Tanglish → English</span><span>✦</span><span>Tamil → English</span><span>✦</span><span>English → Tamil</span><span>✦</span><span>Mixed → English</span><span>✦</span><span>Voice typing</span><span>✦</span><span>Emoji picker</span><span>✦</span><span>Clipboard</span><span>✦</span><span>Liquid Glass</span><span>✦</span><span>Typewriter</span><span>✦</span><span>Frosted Glass</span><span>✦</span>
+      <span>AI Grammar</span><span>✦</span><span>Spelling fix</span><span>✦</span><span>Rewrite</span><span>✦</span><span>Paraphrase</span><span>✦</span><span>Summarize</span><span>✦</span><span>Expand</span><span>✦</span><span>Shorten</span><span>✦</span><span>AI Reply</span><span>✦</span><span>8 Tones</span><span>✦</span><span>Tanglish → English</span><span>✦</span><span>Tamil → English</span><span>✦</span><span>English → Tamil</span><span>✦</span><span>40+ languages</span><span>✦</span><span>Voice typing</span><span>✦</span><span>Emoji picker</span><span>✦</span><span>Clipboard</span><span>✦</span><span>Liquid Glass</span><span>✦</span><span>Typewriter</span><span>✦</span><span>Frosted Glass</span><span>✦</span>
+      <span>AI Grammar</span><span>✦</span><span>Spelling fix</span><span>✦</span><span>Rewrite</span><span>✦</span><span>Paraphrase</span><span>✦</span><span>Summarize</span><span>✦</span><span>Expand</span><span>✦</span><span>Shorten</span><span>✦</span><span>AI Reply</span><span>✦</span><span>8 Tones</span><span>✦</span><span>Tanglish → English</span><span>✦</span><span>Tamil → English</span><span>✦</span><span>English → Tamil</span><span>✦</span><span>40+ languages</span><span>✦</span><span>Voice typing</span><span>✦</span><span>Emoji picker</span><span>✦</span><span>Clipboard</span><span>✦</span><span>Liquid Glass</span><span>✦</span><span>Typewriter</span><span>✦</span><span>Frosted Glass</span><span>✦</span>
     </div>
   </div>
 
@@ -142,20 +194,20 @@
 
       <article class="feature-card reveal">
         <div class="fc-icon">✦</div>
-        <h3>14 AI writing tools</h3>
-        <p>Fix grammar, correct spelling, rewrite, paraphrase, summarize, expand, shorten and generate smart replies. Every result appears as a preview — you choose <b>Insert</b> or <b>Reject</b>.</p>
+        <h3>21 AI tools and 8 tones</h3>
+        <p>Fix grammar, correct spelling, rewrite, paraphrase, summarize, expand, shorten and generate smart replies. Pick one of 8 tones, or translate into any of 40 languages. Every result appears as a preview — you choose <b>Insert</b> or <b>Reject</b>.</p>
       </article>
 
       <article class="feature-card reveal">
         <div class="fc-icon">🌐</div>
-        <h3>Tanglish &amp; Tamil translation</h3>
-        <p>Four directions: Tanglish → English, Tamil → English, English → Tamil and mixed → English. Type "naan inniku college pogala" and get "I didn't go to college today."</p>
+        <h3>Tanglish, Tamil &amp; 40+ languages</h3>
+        <p>Four quick directions: Tanglish → English, Tamil → English, English → Tamil and mixed → English. Plus a Translate to any language tool with 40 languages: Hindi, Telugu, Malayalam, Kannada, Bengali, Marathi, Japanese, Arabic, French, Spanish and more.</p>
       </article>
 
       <article class="feature-card reveal">
         <div class="fc-icon">🎭</div>
         <h3>8 message tones</h3>
-        <p>Change the feeling of any message with one tap. Pick the tone you need and NOVA rewrites the text while keeping your meaning.</p>
+        <p>Change the feeling of any message with one tap. Professional, Friendly, Casual, Formal, Confident, Polite, Simple and Natural. NOVA rewrites the text while keeping your meaning.</p>
       </article>
 
       <article class="feature-card reveal">
@@ -167,7 +219,7 @@
       <article class="feature-card reveal">
         <div class="fc-icon">🎙️</div>
         <h3>Hold-to-speak voice typing</h3>
-        <p>Hold the mic to talk. A spinning aurora disc, expanding wave rings and a live sound line show that NOVA is listening. Uses Android speech recognition in English (India), English (US) and Tamil (India).</p>
+        <p>Hold the mic to talk. A spinning aurora disc, expanding wave rings and a live sound line show that NOVA is listening. NOVA Live Voice also translates your speech into any of 40 languages and types it for you.</p>
       </article>
 
       <article class="feature-card reveal">
@@ -220,7 +272,7 @@
           <span>Grammar</span><span>Spelling</span><span>Rewrite</span><span>Paraphrase</span>
           <span>Summarize</span><span>Expand</span><span>Shorten</span><span>AI Reply</span>
           <span>8 Tones</span><span>Tanglish → English</span><span>Tamil → English</span>
-          <span>English → Tamil</span><span>Mixed → English</span><span>Connection test</span>
+          <span>English → Tamil</span><span>Mixed → English</span><span>Translate to 40 languages</span><span>Connection test</span>
         </div>
         <p class="muted">Default Gemini model: <code>gemini-3.5-flash-lite</code>. NOVA detects key type automatically (<code>AIza…</code>, <code>AQ.…</code> or <code>sk-…</code>) and warns you if the key does not match the selected provider.</p>
       </div>
@@ -311,17 +363,18 @@
     <div class="section-head reveal">
       <span class="kicker">Tutorial video</span>
       <h2>How to get a <span class="grad-text">free Gemini API key</span></h2>
-      <p>Watch the 1-minute video, or follow the steps below it. Google AI Studio gives a free tier with daily limits. No credit card needed for the free tier.</p>
+      <p>Watch the 1-minute video, or follow the steps below it. The video plays with subtitles in the language you picked. Google AI Studio gives a free tier with daily limits. No credit card needed for the free tier.</p>
     </div>
 
     <div class="tutorial-layout">
       <div class="video-card reveal">
-        <video id="tutorialVideo" controls preload="metadata" poster="assets/tutorial-poster.jpg" playsinline>
+        <video id="tutorialVideo" controls preload="none" poster="assets/tutorial-poster.jpg" playsinline>
           <source src="video/nova-gemini-api-key-tutorial.mp4" type="video/mp4">
           Your browser does not support HTML video. <a href="video/nova-gemini-api-key-tutorial.mp4">Download the tutorial video</a>.
         </video>
         <div class="video-meta">
           <span>▶ 1 min tutorial</span>
+          <span class="subs-badge" id="subsBadge">Subtitles: English</span>
           <a href="video/nova-gemini-api-key-tutorial.mp4" download>⬇ Download video</a>
         </div>
       </div>
@@ -358,6 +411,37 @@
     </div>
   </section>
 
+  <!-- UGC AD -->
+  <section class="section" id="ugc">
+    <div class="section-head reveal">
+      <span class="kicker">Short ad · 31 seconds</span>
+      <h2>See NOVA <span class="grad-text">in action</span></h2>
+      <p>A quick, vertical UGC-style demo made from the real NOVA keyboard: Tanglish to English, 40+ languages, voice typing, themes and privacy.</p>
+    </div>
+    <div class="ugc-layout reveal">
+      <div class="ugc-card">
+        <video id="ugcVideo" controls preload="none" poster="assets/ugc-poster.jpg" playsinline>
+          <source src="video/nova-ugc-ad.mp4" type="video/mp4">
+          Your browser does not support HTML video. <a href="video/nova-ugc-ad.mp4">Download the short ad</a>.
+        </video>
+      </div>
+      <div class="ugc-copy">
+        <h3>Type Tanglish. NOVA fixes it.</h3>
+        <ul class="ugc-points">
+          <li>Type "naan inniku college pogala" and tap Translate.</li>
+          <li>Insert "I didn't go to college today." with one tap.</li>
+          <li>Rewrite, reply, change tone and translate into 40 languages.</li>
+          <li>Hold the mic to speak — NOVA types what you say.</li>
+          <li>8 themes, iOS emoji, no ads, no account, encrypted key.</li>
+        </ul>
+        <div class="ugc-meta">
+          <span>▶ 31 sec · Vertical 9:16</span>
+          <a href="video/nova-ugc-ad.mp4" download>⬇ Download short ad</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="section" id="faq">
     <div class="section-head reveal">
@@ -386,8 +470,8 @@
         <p>The iOS 26.4 emoji appear inside NOVA's emoji picker and NOVA's test field. Other apps draw their own emoji fonts, so the inserted emoji uses the phone's emoji style there.</p>
       </details>
       <details>
-        <summary>How many tones and translation directions are there?</summary>
-        <p>8 tones, and 4 translation directions: Tanglish → English, Tamil → English, English → Tamil, Mixed → English.</p>
+        <summary>How many languages can NOVA translate?</summary>
+        <p>40 languages: 4 quick Tanglish and Tamil directions plus Translate to any language, with English, Tamil, Hindi, Telugu, Malayalam, Kannada, Bengali, Marathi, Gujarati, Punjabi, Odia, Urdu, Nepali, Sinhala, Arabic, Japanese, Korean, Chinese, Thai, Vietnamese, Indonesian, Malay, Filipino, Turkish, French, Spanish, German, Italian, Portuguese, Dutch, Russian, Ukrainian, Polish, Czech, Romanian, Greek, Hebrew, Persian, Swedish and Swahili.</p>
       </details>
       <details>
         <summary>Where is my API key stored?</summary>
@@ -399,20 +483,20 @@
   <!-- DOWNLOAD -->
   <section class="section download-section" id="download">
     <div class="download-card reveal">
-      <img src="assets/icon-192.png" alt="NOVA AI Keyboard" width="88" height="88" class="dl-icon">
+      <img src="assets/icon-192.png" alt="NOVA AI Keyboard" width="88" height="88" class="dl-icon" loading="lazy">
       <h2>Get <span class="grad-text">NOVA AI Keyboard</span></h2>
-      <p>Signed release APK · Version 1.0.0 · Android 8.0+ · 42.5 MB</p>
+      <p>Signed release APK · Version 1.1.0 · Android 8.0+ · 42.5 MB</p>
       <div class="hero-buttons center">
-        <a class="cta-btn big" href="https://github.com/Stephan66151/nova-ai-keyboard/releases/download/v1.0.0/NOVA-AI-Keyboard-1.0.0.apk" download>
+        <a class="cta-btn big" href="https://github.com/Stephan66151/nova-ai-keyboard/releases/download/v1.1.0/NOVA-AI-Keyboard-1.1.0.apk" download>
           <span class="btn-icon">⬇</span> Download APK
-          <span class="btn-meta">v1.0.0</span>
+          <span class="btn-meta">v1.1.0</span>
         </a>
         <a class="ghost-btn big" href="https://github.com/Stephan66151/nova-ai-keyboard/releases" target="_blank" rel="noopener">All releases on GitHub</a>
       </div>
-      <p class="dl-alt">Google Play release is under review. <a href="https://github.com/Stephan66151/nova-ai-keyboard" target="_blank" rel="noopener">View source on GitHub</a>.</p>
+      <p class="dl-alt">New in v1.1.0: Translate to 40 languages. <a href="https://github.com/Stephan66151/nova-ai-keyboard" target="_blank" rel="noopener">View source on GitHub</a>.</p>
       <div class="checksum">
         <span>SHA-256 of the APK</span>
-        <code>3c07739db6d14a1cf3fc443377d871cf4c58919afada52694c4aa87f59ebfe2a</code>
+        <code>5f34f454eeda9f3e67914552310156c580e76c51a52a5f8d2b742c85b5ad5f28</code>
       </div>
       <div class="dl-notes">
         <span>✔ No account needed</span><span>✔ No ads or trackers</span><span>✔ Keystore-encrypted key</span><span>✔ Free</span>
@@ -424,7 +508,7 @@
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <img src="assets/icon-192.png" alt="" width="32" height="32">
+      <img src="assets/icon-192.png" alt="" width="32" height="32" loading="lazy">
       <div><strong>NOVA AI Keyboard</strong><small>Type smarter. Write in any language.</small></div>
     </div>
     <div class="footer-links">
@@ -438,6 +522,8 @@
   </div>
 </footer>
 
-<script src="app.js"></script>
+</div>
+
+<script src="app.js" defer></script>
 </body>
 </html>
